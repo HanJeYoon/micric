@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예약 확인 · 니타 nytta</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400;500&family=Quicksand:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-booking">
+<header class="site-header solid"><a class="logo" href="index.html">nytta</a></header>
+<main class="wrap">
+  <div class="result" id="box">
+    <h1>결제를 확인하고 있어요</h1>
+    <p class="muted">창을 닫지 말고 잠시만 기다려 주세요.</p>
+    <div class="spinner" aria-hidden="true"></div>
+  </div>
+</main>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var box = document.getElementById('box');
+  var won = function (n) { return '₩' + Number(n).toLocaleString('ko-KR'); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  fetch('/api/payments/confirm', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ paymentKey: p.get('paymentKey'), orderId: p.get('orderId'), amount: Number(p.get('amount')) })
+  }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || '결제를 확인하지 못했어요.'); return j; }); })
+    .then(function (j) {
+      var o = j.order;
+      box.innerHTML =
+        '<p class="eyebrow">Confirmed</p><h1>예약이 확정되었어요</h1>' +
+        '<p class="muted">' + esc(o.name) + '님, 니타에서 뵙겠습니다. 체크인 안내와 출입문 비밀번호는 입력하신 연락처로 보내 드려요.</p>' +
+        '<dl class="lines panel">' +
+        '<div><dt>예약 번호</dt><dd>' + esc(o.orderId) + '</dd></div>' +
+        '<div><dt>객실</dt><dd>' + esc(o.roomName) + '</dd></div>' +
+        '<div><dt>체크인</dt><dd>' + esc(o.checkIn) + ' 16:00 이후</dd></div>' +
+        '<div><dt>체크아웃</dt><dd>' + esc(o.checkOut) + ' 11:00 이전</dd></div>' +
+        '<div><dt>인원</dt><dd>' + esc(o.guests) + '명 · ' + esc(o.nights) + '박</dd></div>' +
+        '<div class="total"><dt>결제 금액</dt><dd>' + won(o.total) + '</dd></div>' +
+        '</dl>' +
+        (o.receipt ? '<p><a href="' + esc(o.receipt) + '" target="_blank" rel="noopener">영수증 보기</a></p>' : '') +
+        '<p><a class="btn btn-solid" href="index.html#walk">오시는 길 미리 보기</a></p>';
+    })
+    .catch(function (e) {
+      box.innerHTML = '<h1>결제를 확정하지 못했어요</h1><p class="notice err">' + esc(e.message) +
+        '</p><p class="muted">결제가 이미 빠져나갔다면 예약 번호(' + esc(p.get('orderId') || '-') + ')와 함께 문의해 주세요.</p>' +
+        '<p><a class="btn btn-solid" href="booking.html">예약 페이지로 돌아가기</a></p>';
+    });
+})();
+</script>
+</body>
+</html>

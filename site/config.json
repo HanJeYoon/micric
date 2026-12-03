@@ -1,0 +1,30 @@
+{
+  "_note": "요금·인원·규칙은 이 파일 한 곳에서만 바꾸세요. 결제 금액은 서버가 이 값으로 다시 계산합니다. 아래 요금과 인원은 임시 값입니다.",
+  "stayName": "니타 nytta",
+  "currency": "KRW",
+  "weekendNights": [5, 6],
+  "minNights": 1,
+  "maxNights": 14,
+  "bookingWindowDays": 180,
+  "pendingHoldMinutes": 15,
+  "checkIn": "16:00",
+  "checkOut": "11:00",
+  "rooms": {
+    "2F": {
+      "name": "니타 2F",
+      "summary": "긴 돌 테이블과 원목 주방이 있는 층",
+      "nightly": 180000,
+      "weekendNightly": 220000,
+      "cleaningFee": 30000,
+      "maxGuests": 4
+    },
+    "3F": {
+      "name": "니타 3F",
+      "summary": "침실 두 개와 거울 벽 욕실이 있는 층",
+      "nightly": 180000,
+      "weekendNightly": 220000,
+      "cleaningFee": 30000,
+      "maxGuests": 4
+    }
+  }
+}

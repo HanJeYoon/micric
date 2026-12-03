@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예약하기 · 니타 nytta</title>
+<meta name="description" content="니타 2F·3F 객실의 날짜를 고르고 바로 결제할 수 있습니다.">
+<meta name="theme-color" content="#2d4320">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400;500&family=Quicksand:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>if(location.protocol==='file:'){document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:999;background:#a2382b;color:#fff;padding:14px 16px;font:15px/1.6 sans-serif;text-align:center';d.innerHTML='파일을 직접 열어서 예약·요금이 동작하지 않아요. nytta-site 폴더의 <b>start.bat</b>을 더블클릭한 뒤 크롬에서 <b>http://localhost:3000</b> 으로 열어 주세요.';document.body.appendChild(d);});}</script>
+</head>
+<body class="page-booking">
+
+<header class="site-header solid">
+  <a class="logo" href="index.html">nytta</a>
+  <nav class="nav" aria-label="주요 메뉴">
+    <a class="nav-link" href="index.html#story">이야기</a>
+    <a class="nav-link" href="index.html#rooms">객실</a>
+    <a class="nav-link" href="index.html#walk">오시는 길</a>
+  </nav>
+</header>
+
+<main class="booking">
+  <div class="wrap">
+    <p class="eyebrow">Reservation</p>
+    <h1>예약하기 <span class="test-badge" id="test-badge" hidden>테스트 결제</span></h1>
+    <p class="muted">객실과 날짜를 고르고 예약자 정보를 입력한 뒤 결제하면 예약이 확정됩니다.</p>
+
+    <div class="booking-grid">
+      <div>
+        <!-- 1. 객실 -->
+        <section class="panel" aria-labelledby="h-room" style="padding-top:clamp(18px,3vw,28px)">
+          <h2 id="h-room"><span class="n">1</span>객실</h2>
+          <div class="room-pick" role="radiogroup" aria-label="객실 선택">
+            <label><input type="radio" name="room" value="2F"><img src="img/rooms/2f-dining-day.jpg" alt=""><span class="t"><b>2F</b><span data-room-sum="2F">긴 돌 테이블과 원목 주방</span></span></label>
+            <label><input type="radio" name="room" value="3F"><img src="img/rooms/3f-dining.jpg" alt=""><span class="t"><b>3F</b><span data-room-sum="3F">침실 두 개와 거울 벽 욕실</span></span></label>
+          </div>
+        </section>
+
+        <!-- 2. 날짜 -->
+        <section class="panel" aria-labelledby="h-date">
+          <h2 id="h-date"><span class="n">2</span>날짜</h2>
+          <p class="muted" id="date-help" style="margin:0 0 12px;font-size:14px">체크인 날짜를 누르세요.</p>
+          <div class="cal-head">
+            <button type="button" id="cal-prev" aria-label="이전 달">←</button>
+            <span class="muted" style="font-size:13px" id="date-picked" aria-live="polite"></span>
+            <button type="button" id="cal-next" aria-label="다음 달">→</button>
+          </div>
+          <div class="cal-months" id="cal"></div>
+          <div class="cal-legend"><span><s>12</s> 예약 마감</span><span>금·토 밤은 주말 요금</span></div>
+        </section>
+
+        <!-- 3. 인원·예약자 -->
+        <section class="panel" aria-labelledby="h-guest">
+          <h2 id="h-guest"><span class="n">3</span>인원과 예약자 정보</h2>
+          <div class="field">
+            <label id="l-guests">인원</label>
+            <div>
+              <span class="stepper" role="group" aria-labelledby="l-guests">
+                <button type="button" id="g-minus" aria-label="인원 줄이기">−</button>
+                <output id="guests" aria-live="polite">2명</output>
+                <button type="button" id="g-plus" aria-label="인원 늘리기">+</button>
+              </span>
+              <span class="hint" id="guest-hint" style="margin-left:10px"></span>
+            </div>
+          </div>
+          <form id="guest-form" novalidate>
+            <div class="field"><label for="name">예약자 이름</label><input id="name" name="name" autocomplete="name" required></div>
+            <div class="row2">
+              <div class="field"><label for="email">이메일</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+              <div class="field"><label for="phone">휴대폰 번호</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
+            </div>
+            <div class="field"><label for="request">요청 사항 <span class="muted">(선택)</span></label><textarea id="request" name="request" maxlength="500" placeholder="도착 예정 시간, 짐 보관 문의 등"></textarea></div>
+            <p class="hint" style="font-size:13px;color:var(--muted);margin:0">출입문 비밀번호와 체크인 안내는 결제 후 입력하신 연락처로 보내 드려요.</p>
+          </form>
+        </section>
+
+        <!-- 4. 결제 -->
+        <section class="panel" aria-labelledby="h-pay" id="pay-panel">
+          <h2 id="h-pay"><span class="n">4</span>결제</h2>
+          <div id="pay-intro">
+            <p class="muted" style="margin:0;font-size:14px">위 내용을 모두 고르면 결제 수단을 선택할 수 있어요. 결제 단계에서는 날짜를 <span id="hold-min">15</span>분 동안 잡아 둡니다.</p>
+            <button type="button" class="btn btn-solid pay-btn" id="go-pay" disabled>결제 수단 선택하기</button>
+          </div>
+          <div id="pay-area" hidden>
+            <div id="payment-method"></div>
+            <div id="agreement"></div>
+            <button type="button" class="btn btn-solid pay-btn" id="pay-now">결제하기</button>
+            <button type="button" class="btn pay-btn" id="pay-back" style="margin-top:8px">예약 내용 바꾸기</button>
+          </div>
+          <p class="notice" id="msg" hidden role="status"></p>
+        </section>
+      </div>
+
+      <!-- 요약 -->
+      <aside class="summary-box">
+        <div class="panel">
+          <img class="room-thumb" id="sum-img" src="img/rooms/2f-dining-day.jpg" alt="">
+          <h2 style="margin-bottom:12px" id="sum-title">니타</h2>
+          <dl class="lines" id="sum-lines">
+            <div><dt>체크인</dt><dd id="s-in">—</dd></div>
+            <div><dt>체크아웃</dt><dd id="s-out">—</dd></div>
+            <div><dt>인원</dt><dd id="s-guests">—</dd></div>
+          </dl>
+          <dl class="lines" id="sum-price" style="margin-top:16px"></dl>
+          <p class="notice" style="font-size:12.5px">체크인 <span data-cfg="checkIn">16:00</span> 이후 · 체크아웃 <span data-cfg="checkOut">11:00</span> 이전<br>출입구부터 계단이 좁고 가파르니 짐이 많다면 참고해 주세요.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="wrap"><span>nytta · 서울 중구 을지로35길 23</span><a href="index.html">처음으로</a></div></footer>
+
+<script src="https://js.tosspayments.com/v2/standard"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>
