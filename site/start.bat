@@ -7,6 +7,8 @@ if errorlevel 1 (
   pause
   exit /b
 )
+if "%ADMIN_KEY%"=="" set /p ADMIN_KEY=관리자 비밀번호를 정해 주세요 (엔터만 누르면 관리자 화면 꺼짐): 
 start "" http://localhost:3000
+echo 가격 설정: http://localhost:3000/admin
 node server.js
 pause

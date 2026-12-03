@@ -171,9 +171,7 @@
 
   function renderPrice(q) {
     var rows = [];
-    if (q.weekdayNights) rows.push(['주중 ' + won(q.nightly) + ' × ' + q.weekdayNights + '박', won(q.weekdayNights * q.nightly)]);
-    if (q.weekendNights) rows.push(['주말 ' + won(q.weekendNightly) + ' × ' + q.weekendNights + '박', won(q.weekendNights * q.weekendNightly)]);
-    rows.push(['청소비', won(q.cleaningFee)]);
+    (q.lines || []).forEach(function (l) { rows.push([l[0], won(l[1])]); });
     $('sum-price').innerHTML = rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') +
       '<div class="total"><dt>합계</dt><dd>' + won(q.total) + '</dd></div>';
   }
