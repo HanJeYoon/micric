@@ -9,7 +9,8 @@ const crypto = require('crypto');
 
 const ROOT = __dirname;
 const PUBLIC = path.join(ROOT, 'public');
-const DATA_DIR = path.join(ROOT, 'data');
+// 예약·가격 기록 폴더. 호스팅에서는 지워지지 않는 디스크 경로를 DATA_DIR로 지정합니다(예: /var/data).
+const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(ROOT, 'data');
 const DB_FILE = path.join(DATA_DIR, 'bookings.json');
 const PORT = Number(process.env.PORT || 3000);
 
@@ -253,6 +254,8 @@ async function confirmWithToss({ paymentKey, orderId, amount }) {
 async function api(req, res, url) {
   const cfg = loadConfig();
   const p = url.pathname;
+
+  if (req.method === 'GET' && p === '/api/health') return send(res, 200, { ok: true });
 
   if (req.method === 'GET' && p === '/api/config') {
     const rooms = Object.fromEntries(Object.entries(cfg.rooms).map(([id, r]) => [id, {

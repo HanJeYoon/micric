@@ -1,0 +1,31 @@
+# Render 배포 설정 (Blueprint). Render 대시보드 → New → Blueprint → 이 저장소 선택.
+services:
+  - type: web
+    name: nytta
+    runtime: node
+    region: singapore          # 한국과 가장 가까운 Render 지역
+    plan: starter              # 유료(월 $7). 무료 플랜은 디스크를 붙일 수 없어 예약·가격 기록이 지워집니다.
+    branch: claude/project-thread-hogx2i
+    rootDir: site
+    buildCommand: echo "no build step"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: nytta-data
+      mountPath: /var/data
+      sizeGB: 1                # 월 $0.25
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: NODE_VERSION
+        value: "22"
+      - key: ADMIN_KEY         # 관리자(/admin) 비밀번호. 배포할 때 직접 입력
+        sync: false
+      - key: TOSS_CLIENT_KEY   # 토스 라이브 클라이언트 키(live_gck_…). 받기 전에는 비워 두면 테스트 결제로 동작
+        sync: false
+      - key: TOSS_SECRET_KEY   # 토스 라이브 시크릿 키(live_gsk_…)
+        sync: false
+    domains:
+      - nyttaseoul.com
+      - www.nyttaseoul.com
