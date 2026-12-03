@@ -1,5 +1,5 @@
 {
-  "_note": "요금·인원·규칙은 이 파일 한 곳에서만 바꾸세요. 결제 금액은 서버가 이 값으로 다시 계산합니다. 아래 요금과 인원은 임시 값입니다.",
+  "_note": "요금·인원·규칙은 이 파일 한 곳에서만 바꾸세요. 결제 금액은 서버가 이 값으로 다시 계산합니다. 아래 요금은 임시 값입니다. 인원·침대·화장실은 2026-12-03 사장님 확인 값입니다.",
   "stayName": "니타 nytta",
   "currency": "KRW",
   "weekendNights": [5, 6],
@@ -16,7 +16,9 @@
       "nightly": 180000,
       "weekendNightly": 220000,
       "cleaningFee": 30000,
-      "maxGuests": 4
+      "maxGuests": 6,
+      "beds": "퀸 침대 1, 더블 침대 2",
+      "baths": "화장실 1, 욕실 1"
     },
     "3F": {
       "name": "니타 3F",
@@ -24,7 +26,9 @@
       "nightly": 180000,
       "weekendNightly": 220000,
       "cleaningFee": 30000,
-      "maxGuests": 4
+      "maxGuests": 6,
+      "beds": "퀸 침대 3",
+      "baths": "화장실 2, 욕실 1"
     }
   }
 }
