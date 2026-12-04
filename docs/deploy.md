@@ -32,6 +32,18 @@ Render 서비스 → **Settings → Custom Domains**에 `nyttaseoul.com`, `www.n
 - 기존에 있던 `@`·`www`의 A/AAAA/CNAME 기록(주차 페이지 등)은 지웁니다.
 - 반영까지 몇 분~몇 시간 걸립니다. Render에서 **Verify**를 누르면 HTTPS 인증서가 자동으로 발급됩니다.
 
+## 카페24에서 DNS 넣기 (nyttaseoul.com)
+
+Render에서 서비스를 먼저 만든 뒤 진행합니다. `nytta-xxxx.onrender.com` 주소가 필요해요.
+
+1. 카페24 로그인 → **나의서비스관리 → 도메인 관리**(또는 https://hosting.cafe24.com/?controller=myservice_domain_vservice&method=dns ) → `nyttaseoul.com`의 **DNS 관리**
+2. **A레코드 관리**: `nyttaseoul.com`(호스트 `@` 또는 빈칸)에 기존 IP가 있으면 지우고 **`216.24.57.1`** 추가 (Render 공식 값)
+3. **별칭(CNAME) 관리 → CNAME 추가**: 별칭 `www`, 실제 도메인 **`nytta-xxxx.onrender.com`** (내 Render 주소)
+4. AAAA(IPv6) 레코드, 도메인 포워딩, 주차 페이지 연결이 있으면 해제합니다. Render는 IPv4만 씁니다.
+5. Render → Settings → Custom Domains에서 두 도메인 옆 **Verify**. 반영까지 몇 분~몇 시간 걸리고, 확인되면 HTTPS가 자동으로 켜집니다.
+
+루트(@)에 A레코드를 넣을 수 없다고 나오면 카페24 고객센터(도메인 > DNS 관리)에 "루트 도메인 A레코드 216.24.57.1 추가"를 요청하세요.
+
 ## 공개 후 할 일
 
 - `/admin`에서 실제 요금 입력
